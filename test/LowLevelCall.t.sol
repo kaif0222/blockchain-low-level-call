@@ -1,4 +1,3 @@
-
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
@@ -38,12 +37,7 @@ contract LowLevelCallTest is Test {
 
     // Test 3: Caller cannot send more ETH than it owns
     function testInsufficientBalance() public {
-        vm.expectRevert(
-            abi.encodeWithSignature(
-                "Error(string)",
-                "Insufficient balance"
-            )
-        );
+        vm.expectRevert(abi.encodeWithSignature("Error(string)", "Insufficient balance"));
 
         caller.addEth(payable(address(receiver)), 3 ether);
     }
